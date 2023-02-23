@@ -23,13 +23,20 @@ public class Reporting {
         AuctionHouse AuctionHouseWithLargestAveragePrice = null;
         double LargestAveragePrice = 0.0;
         for (AuctionHouse auctionHouse : AuctionHouses) {
-            double AveragePrice = auctionHouse.getAveragePriceofGivenYear();
+            double AveragePrice = auctionHouse.getAveragePriceofGivenYear(Year);
             if (AveragePrice > LargestAveragePrice) {
                 LargestAveragePrice = AveragePrice;
                 AuctionHouseWithLargestAveragePrice = auctionHouse;
             }
         }
         return AuctionHouseWithLargestAveragePrice;
+    }
+    public List<Item> getItemsWithPriceGreaterThan(double Price) {
+        List<Item> ItemsWithPriceGreaterThan = new ArrayList<>();
+        for (AuctionHouse auctionHouse : AuctionHouses) {
+            ItemsWithPriceGreaterThan.addAll(auctionHouse.getItemswithPriceGreaterThan(Price));
+        }
+        return ItemsWithPriceGreaterThan;
     }
 }
 
