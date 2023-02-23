@@ -1,4 +1,4 @@
-public class  Item {
+public class Item {
     private long LotNumber;
     private String BuyerName;
     private double Price;
