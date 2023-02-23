@@ -16,7 +16,7 @@ public class AuctionHouse {
     public String getAuctionHouseName() {
         return AuctionHouseName;
     }
-    public List getItemsSold() {
+    public List<Item> getItemsSold() {
         return ItemsSold;
     }
     public Item getHighestPriceItem() {
