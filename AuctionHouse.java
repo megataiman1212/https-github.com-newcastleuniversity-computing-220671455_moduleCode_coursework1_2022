@@ -1,5 +1,6 @@
 import java.util.ArrayList;
 import java.util.List;
+import class Item;
 
 
 public class AuctionHouse {
@@ -12,6 +13,34 @@ public class AuctionHouse {
     }
     public void addItemsSold(Item item) {
         ItemsSold.add(item);
+    }
+    public String getAuctionHouseName() {
+        return AuctionHouseName;
+    }
+    public List getItemsSold() {
+        return ItemsSold;
+    }
+    public Item getHighestPriceItem() {
+        Item HighestPriceItem = null;
+        double HighestPrice = 0.0;
+        for (Item item : ItemsSold) {
+            if (item.getPrice() > HighestPrice) {
+                HighestPrice = item.getPrice();
+                HighestPriceItem = item;
+            }
+        }
+        return HighestPriceItem;
+    }
+    public double getAveragePriceofGivenYear(int Year) {
+        double TotalItemPrice = 0.0;
+        int AmountofItems = 0;
+        for (Item item : ItemsSold) {
+            if (item.getYearSold == Year) {
+                TotalItemPrice += item.getPrice();
+                AmountofItems++;
+            }
+        }
+        return AmountofItems == 0 ? 0.0 : TotalItemPrice/AmountofItems
     }
 }
 //Define a Java class AuctionHouse with appropriate fields, methods and constructor to store and retrieve
