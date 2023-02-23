@@ -19,6 +19,18 @@ public class Reporting {
         }
         return LargestPriceItem;
     }
+    public AuctionHouse getAuctionHouseWithLargestAveragePrice(int Year) {
+        AuctionHouse AuctionHouseWithLargestAveragePrice = null;
+        double LargestAveragePrice = 0.0;
+        for (AuctionHouse auctionHouse : AuctionHouses) {
+            double AveragePrice = auctionHouse.getAveragePriceofGivenYear();
+            if (AveragePrice > LargestAveragePrice) {
+                LargestAveragePrice = AveragePrice;
+                AuctionHouseWithLargestAveragePrice = auctionHouse;
+            }
+        }
+        return AuctionHouseWithLargestAveragePrice;
+    }
 }
 
 //Define a Java class Reporting, which holds information about all auction houses. Include methods to
