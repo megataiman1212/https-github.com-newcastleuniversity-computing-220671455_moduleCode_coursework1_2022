@@ -12,6 +12,27 @@ public class ReportingIO {
             System.out.println("2. Enter item data");
             System.out.println("3. Provide reporting statistics");
             System.out.println("4. Exit");
+
+            int option = scanner.nextInt();
+            scanner.nextLine();
+
+            switch (option) {
+                case 1:
+                    enterAuctionHouseData(scanner);
+                    break;
+                case 2:
+                    enterItemData(scanner);
+                    break;
+                case 3:
+                    showReportingStatistics(scanner);
+                    break;
+                case 4:
+                    System.out.println("Exiting the program");
+                    return;
+                default:
+                    System.out.println("Operation chosen is invalid. Please enter a valid operation.");
+            }
         }
     }
+
 }
