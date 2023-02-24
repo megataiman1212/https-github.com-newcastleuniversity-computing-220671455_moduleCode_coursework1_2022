@@ -1,5 +1,6 @@
 import java.util.ArrayList;
 import java.util.List;
+
 public class Reporting {
     private List<AuctionHouse> AuctionHouses;
 
@@ -8,6 +9,11 @@ public class Reporting {
 
         this.AuctionHouses = AuctionHouses;
     }
+
+    /**
+     *
+     * @return
+     */
 
     public Item getLargestPriceItem() {
         Item LargestPriceItem = null;

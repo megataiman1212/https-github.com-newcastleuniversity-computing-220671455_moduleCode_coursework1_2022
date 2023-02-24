@@ -2,6 +2,10 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 public class ReportingIO {
+    /**
+     *
+     * @param args
+     */
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
@@ -59,7 +63,7 @@ public class ReportingIO {
         int YearSold = scanner.nextInt();
         scanner.nextLine();
 
-        System.out.println("Enter the item type: ");
+        System.out.println("Enter the item type (Antique furniture, painting or sculpture): ");
         String ItemType = scanner.nextLine(); // Antique furniture, painting or sculpture.
 
         System.out.println("Enter the name of the auction house that sold the item: ");
@@ -127,6 +131,12 @@ public class ReportingIO {
                     largestPriceItem.getYearSold(), largestPriceItem.getItemType());
         }
     }
+
+    /**
+     * The below codes are added to not only implement features required by the task, but to also call method
+     * 'getItemsWithPriceGreaterThan' as a static method from the non static method in the 'Reporting' class.
+     * @param scanner
+     */
     private static void showItemsWithPriceGreaterThan(Scanner scanner) {
         System.out.println("Please enter the minimum price: ");
         double Price = scanner.nextDouble();
