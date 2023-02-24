@@ -56,7 +56,7 @@ public class ReportingIO {
         scanner.nextLine();
 
         System.out.println("Enter the year item was sold: ");
-        int YearSold = scanner.nextInt():
+        int YearSold = scanner.nextInt();
         scanner.nextLine();
 
         System.out.println("Enter the item type: ");
@@ -65,7 +65,7 @@ public class ReportingIO {
         System.out.println("Enter the name of the auction house that sold the item: ");
         String AuctionHouseName = scanner.nextLine();
 
-        AuctionHouse auctionHouse = findAuctionHousebyName(AuctionHouseName);
+        AuctionHouse auctionHouse = getAuctionHousebyName(AuctionHouseName);
         if (auctionHouse == null) {
             System.out.printf("Auction House named %s was not found.", AuctionHouseName);
         }
@@ -103,7 +103,6 @@ public class ReportingIO {
         System.out.println("Please enter the year: ");
         int Year = scanner.nextInt();
         scanner.nextLine();
-
-        AuctionHouse auctionHouse = showAuctionHouseWithLargestAveragePrice
+        }
     }
 }

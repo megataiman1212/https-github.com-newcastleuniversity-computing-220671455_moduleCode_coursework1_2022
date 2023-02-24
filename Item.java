@@ -13,7 +13,7 @@ public class Item {
         this.YearSold = YearSold;
         this.ItemType = ItemType;
     }
-    public long getLotNumber() {
+    public long gtLotNumber() {
 
         return LotNumber;
     }
