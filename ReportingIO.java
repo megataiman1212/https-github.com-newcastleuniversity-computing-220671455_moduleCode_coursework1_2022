@@ -34,6 +34,7 @@ public class ReportingIO {
             }
         }
     }
+    private static List<AuctionHouse> AuctionHouses = new ArrayList<>();
     private static void enterAuctionHouseData(Scanner scanner) {
         System.out.println("Enter the name of the auction house: ");
         String AuctionHouseName = scanner.nextLine();
@@ -65,13 +66,13 @@ public class ReportingIO {
         System.out.println("Enter the name of the auction house that sold the item: ");
         String AuctionHouseName = scanner.nextLine();
 
-        AuctionHouse auctionHouse = getAuctionHousebyName(AuctionHouseName);
+        AuctionHouse auctionHouse = getAuctionHouseByName(AuctionHouseName);
         if (auctionHouse == null) {
             System.out.printf("Auction House named %s was not found.", AuctionHouseName);
         }
         else {
             Item item = new Item(LotNumber, BuyerName, Price, YearSold, ItemType);
-            auctionHouse.getAuctionHouseName(item);
+            auctionHouse.addItemsSold(item);
 
             System.out.printf("Item %d has been added to Auction House %s.", LotNumber, AuctionHouseName);
         }
@@ -109,7 +110,8 @@ public class ReportingIO {
             System.out.printf("No auction house found for year %d.%n", Year);
         }
         else {
-            System.out.printf("Auction house with largest average price in %d is %s.%n", Year, auctionHouseWithLargestAveragePrice.getAuctionHouseName());
+            System.out.printf("Auction house with largest average price in %d is %s.%n", Year,
+                    auctionHouseWithLargestAveragePrice.getAuctionHouseName());
         }
     }
     private static void showLargestPriceItem(Scanner scanner) {
@@ -140,5 +142,13 @@ public class ReportingIO {
                 System.out.println(item);
             }
         }
+    }
+    private static AuctionHouse getAuctionHouseByName(String AuctionHouseName) {
+        for (AuctionHouse auctionHouse : AuctionHouses) {
+            if (auctionHouse.getAuctionHouseName().equals(AuctionHouseName)) {
+                return auctionHouse;
+            }
+        }
+        return null;
     }
 }
