@@ -90,7 +90,7 @@ public class ReportingIO {
                 showAuctionHouseWithLargestAveragePrice(scanner);
                 break;
             case 2:
-                showHighestPriceItem(scanner);
+                showLargestPriceItem(scanner);
                 break;
             case 3:
                 showItemsWithPriceGreaterThan(scanner);
@@ -103,6 +103,42 @@ public class ReportingIO {
         System.out.println("Please enter the year: ");
         int Year = scanner.nextInt();
         scanner.nextLine();
+
+        AuctionHouse auctionHouseWithLargestAveragePrice = Reporting.getAuctionHouseWithLargestAveragePrice(Year);
+        if (auctionHouseWithLargestAveragePrice == null) {
+            System.out.printf("No auction house found for year %d.%n", Year);
+        }
+        else {
+            System.out.printf("Auction house with largest average price in %d is %s.%n", Year, auctionHouseWithLargestAveragePrice.getAuctionHouseName());
+        }
+    }
+    private static void showLargestPriceItem(Scanner scanner) {
+        Reporting reporting = new Reporting();
+        Item largestPriceItem = reporting.getLargestPriceItem();
+
+        if (largestPriceItem == null) {
+            System.out.println("No items have been added to the system.");
+        } else {
+            System.out.printf("The largest price item ever reported is:\nLot Number: %d\nBuyer Name: %s" +
+                            "\nPrice: $%.2f\nYear Sold: %d\nItem Type: %s\nAuction House Name: %s",
+                    largestPriceItem.getLotNumber(), largestPriceItem.getBuyerName(), largestPriceItem.getPrice(),
+                    largestPriceItem.getYearSold(), largestPriceItem.getItemType(),
+                    largestPriceItem.getAuctionHouseName());
+        }
+    }
+    private static void showItemsWithPriceGreaterThan(Scanner scanner) {
+        System.out.println("Please enter the minimum price: ");
+        double Price = scanner.nextDouble();
+        scanner.nextLine();
+
+        List<Item> itemsWithPriceGreaterThan = Reporting.getItemsWithPriceGreaterThan(Price);
+        if (itemsWithPriceGreaterThan.isEmpty()) {
+            System.out.printf("No items found with price greater than %d", Price);
+        } else {
+            System.out.println("Items with price greater than %d.", Price);
+            for (Item item : itemsWithPriceGreaterThan) {
+                System.out.println(item);
+            }
         }
     }
 }
