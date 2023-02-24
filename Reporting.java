@@ -3,9 +3,12 @@ import java.util.List;
 public class Reporting {
     private List<AuctionHouse> AuctionHouses;
 
+
     public Reporting(List<AuctionHouse> AuctionHouses) {
+
         this.AuctionHouses = AuctionHouses;
     }
+
     public Item getLargestPriceItem() {
         Item LargestPriceItem = null;
         double LargestPrice = 0.0;
@@ -15,6 +18,7 @@ public class Reporting {
                     LargestPriceItem = item;
                     LargestPrice = item.getPrice();
                 }
+
             }
         }
         return LargestPriceItem;
@@ -39,9 +43,3 @@ public class Reporting {
         return ItemsWithPriceGreaterThan;
     }
 }
-
-//Define a Java class Reporting, which holds information about all auction houses. Include methods to
-//return:
-// The Item with the largest price ever recorded.
-// The AuctionHouse with the largest average price for a given year.
-// A list of all Items sold with price greater than a given amount of money.
